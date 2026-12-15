@@ -79,6 +79,12 @@ import MealEditorDialog from 'components/MealEditorDialog.vue'
 import StatsPanel from 'components/StatsPanel.vue'
 import LogDrawer from 'components/LogDrawer.vue'
 import holidays2026 from 'assets/holidays/2026.json'
+import holidays2027 from 'assets/holidays/2027.json'
+
+const holidaysByYear = {
+  2026: holidays2026,
+  2027: holidays2027
+}
 
 const auth = useAuthStore()
 const meals = useMealsStore()
@@ -94,10 +100,7 @@ const detailPanelRef = ref(null)
 const showLogs = ref(false)
 const dragSource = ref(null)
 
-const holidays = computed(() => {
-  if (viewYear.value === 2026) return holidays2026
-  return []
-})
+const holidays = computed(() => holidaysByYear[viewYear.value] || [])
 
 const editorMeal = computed(() =>
   editorDate.value ? meals.mealForDate(dayjs(editorDate.value)) : null
